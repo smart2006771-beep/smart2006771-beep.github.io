@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Warning</title>
+<style>
+body{
+    margin:0;
+    height:100vh;
+    background:#f2f2f2;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:Arial, sans-serif;
+}
+
+.overlay{
+    position:fixed;
+    inset:0;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.box{
+    width:90%;
+    max-width:420px;
+    background:#fff;
+    border-radius:12px;
+    padding:20px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+.title{
+    font-size:20px;
+    font-weight:bold;
+    display:flex;
+    align-items:center;
+    gap:8px;
+}
+
+.message{
+    margin:25px 0;
+    font-size:16px;
+    line-height:1.4;
+}
+
+.progress{
+    width:100%;
+    height:18px;
+    background:#e0e0e0;
+    border-radius:10px;
+    overflow:hidden;
+}
+
+.bar{
+    height:100%;
+    width:0%;
+    background:green;
+    transition:width 0.3s;
+}
+
+.btn{
+    display:none;
+    float:right;
+    padding:8px 18px;
+    background:green;
+    color:white;
+    border:none;
+    border-radius:6px;
+    font-size:15px;
+    cursor:pointer;
+}
+</style>
+</head>
+<body>
+
+<div class="overlay">
+    <div class="box">
+        <div class="title">⚠️ WARNING!</div>
+
+        <div class="message" id="text">
+            Loading...
+        </div>
+
+        <div class="progress" id="progress">
+            <div class="bar" id="bar"></div>
+        </div>
+
+        <button class="btn" id="okBtn">OK</button>
+    </div>
+</div>
+
+<script>
+const messages = [
+    "Hi Miss Ariane Ramos my future. Sorry I mean my friend hehe.",
+    "Our system detected that your device have I love you Virus. Please always press ok don't quit",
+    "Lately ayaw kita kausap dahil dto hirap magtago sayo ng surprise inaaway moko hayuf",
+    "Bat pala pati toh nagawa ko sayo ahh angas mo ginayuma mo ba ako boi? ",
+    "Hinack ko lang device mo next time puso mo naman tol",
+    "When the sun is Rising ☀️",
+    "And the moon is Falling 🌚.",
+    "and I saw your smiling",
+    "putik im Falling",
+    "HAHAHAHA",
+    "Sige na bye na malinis na device natanggal kona yung I love you Virus nayan",
+    "Your system is now fully protected and secure."
+];
+
+let index = 0;
+let percent = 0;
+
+const bar = document.getElementById("bar");
+const text = document.getElementById("text");
+const btn = document.getElementById("okBtn");
+const progress = document.getElementById("progress");
+
+// loading animation (7 seconds)
+const loading = setInterval(()=>{
+    percent += 2;
+    bar.style.width = percent + "%";
+    if(percent >= 100){
+        clearInterval(loading);
+        progress.style.display = "none";
+        text.innerText = messages[index];
+        btn.style.display = "block";
+    }
+}, 140);
+
+// OK button logic
+btn.onclick = () => {
+    index++;
+    if(index < messages.length){
+        text.innerText = messages[index];
+    } else {
+        text.innerText = "No more messages.";
+        btn.style.display = "none";
+    }
+};
+</script>
+
+</body>
+</html>
